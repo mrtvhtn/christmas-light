@@ -22,104 +22,33 @@ textarea{width:100%;min-height:140px;padding:12px;border-radius:12px;border:1px 
 <div class="w" id="a"></div>
 <script src="nativity_data.js"></script>
 <script>
-var C=NATIVITY_CFG,SPL=true,TB=0,CH=0,TL="fr",TC={},REC=null,CHUNKS=[],MY_URL="",NOTE=localStorage.getItem("nat_note")||"";
-var LN={fr:"французский",en:"английский",it:"итальянский",he:"иврит",ru:"русский"};
+var C=NATIVITY_CFG,SPL=true,TB=0,CH=0,TL="ru",TC={},REC=null,CHUNKS=[],MY_URL="",NOTE=localStorage.getItem("nat_note")||"";
+var LN={fr:"французский",en:"английский",ru:"русский"};
+var ED={
+  ru:{t:"РОЖДЕСТВО СВЕТА",s:"Философское эссе о взгляде, видящем насквозь",f:"Marta Vakhtina • Рождество Света: философское эссе",
+    ch:[
+      {n:"ГЛАВА I",t:"Мир, построенный на расчёте",p:C.chapters[0].ru},
+      {n:"ГЛАВА II",t:"Милосердие незнания и ноша всеведения",p:C.chapters[1].ru},
+      {n:"ГЛАВА III",t:"Любовь без самообмана",p:C.chapters[2].ru},
+      {n:"ГЛАВА IV",t:"Уважение к свободе выбора",p:C.chapters[3].ru},
+      {n:"ГЛАВА V",t:"Тихий огонь в мире без иллюзий",p:C.chapters[4].ru}
+    ]},
+  fr:{t:"NOËL DE LA LUMIÈRE",s:"Essai philosophique sur le regard qui voit à travers",f:"Marta Vakhtina • Noël de la Lumière : essai philosophique",
+    ch:[
+      {n:"CHAPITRE I",t:"Un monde bâti sur le calcul",p:"Depuis toujours, le monde terrestre repose sur la loi de la survie, de la force et du profit mutuel. L’homme y a appris à marchander sa sécurité, à dissimuler ses véritables motifs derrière des masques policés et à n’aimer qu’aussi longtemps que cela lui convient. Il semblait qu’aucune autre loi n’existât.\n\nPourtant, durant la nuit la plus silencieuse de l’année, une Lumière d’une autre nature est entrée dans ce monde clos — non en conquérant brisant les murailles, mais comme un Enfant sans défense dans une crèche de bois. En cette naissance s’est révélé un paradoxe inaccessible au calcul terrestre : la véritable force du Ciel n’a nul besoin de contrainte et ne craint pas de paraître douce."},
+      {n:"CHAPITRE II",t:"La miséricorde de l’ignorance et le poids de la lucidité",p:"Le cœur humain est protégé du désespoir par l’ignorance de l’avenir. Nous ouvrons notre âme à nos amis et faisons confiance précisément parce que nous ne voyons pas d’avance la froideur ou la trahison à venir. Lorsque le voile tombe, l’âme traverse l’effondrement de son ancien monde.\n\nMais Celui qui est né à Bethléem ne possédait pas ce bouclier. Dès le premier instant, Il voyait la nature humaine à travers tout voile, sans la moindre illusion, avec toutes ses peurs et ses reniements futurs. Porter cette connaissance entière et choisir pourtant de ne pas s’en détourner est le mystère central de Son chemin."},
+      {n:"CHAPITRE III",t:"L’amour sans aveuglement",p:"On confond souvent la bonté avec la naïveté, croyant que l’on ne peut aimer que ceux que l’on imagine irréprochables. Mais le véritable amour commence là où s’achèvent les illusions. Voir l’être humain tel qu’il est — imparfait, hésitant, capable de passer son chemin à l’heure décisive — sans répondre ni par la rancune ni par le mépris est la plus haute forme de liberté intérieure.\n\nLe Christ ne se laissait séduire par aucun serment éclatant. Il regardait au fond des âmes avec une clarté paisible et lucide, semblable au médecin qui discerne la maladie sans jamais haïr celui qui souffre."},
+      {n:"CHAPITRE IV",t:"Le respect de la liberté de choisir",p:"L’amour venu à Noël ne sauve jamais par la force. Contraindre une âme à la fidélité ou réécrire par la violence la volonté d’autrui reviendrait à transformer un être vivant en marionnette, retournant aux lois de domination du monde matériel.\n\nC’est pourquoi la Lumière laisse à chacun la liberté de choisir : avancer vers elle ou demeurer dans l’ombre du calcul. Elle s’assoit à la même table que tous, laisse la porte ouverte, mais ne brise jamais la serrure de l’intérieur."},
+      {n:"CHAPITRE V",t:"La flamme silencieuse dans un monde sans illusions",p:"Noël n’est pas un conte prétendant que le monde extérieur est devenu parfait en un instant. C’est le rappel qu’au creux de l’âme humaine vit une étincelle de cette même Lumière, indépendante des faiblesses d’autrui.\n\nLorsque l’homme s’éveille, voit le réel sans fard, mais refuse de laisser l’obscurité d’autrui éteindre sa propre flamme et ne répond jamais au mal par le mal — le miracle silencieux de Noël s’accomplit en lui."}
+    ]},
+  en:{t:"NATIVITY OF LIGHT",s:"A philosophical essay on the gaze that sees through",f:"Marta Vakhtina • Nativity of Light: A Philosophical Essay",
+    ch:[
+      {n:"CHAPTER I",t:"A World Built on Calculation",p:"From time immemorial, the earthly world has rested upon the law of survival, force, and mutual advantage. Within it, people learned to bargain for safety, hide true motives behind polished masks, and love only while it remains convenient. It seemed no other law existed, and the night over the earth felt dense and silent.\n\nYet on the quietest night of the year, a Light of another nature entered this closed world—not as a conqueror breaking down walls, but as a defenseless Child in a wooden manger. In that birth stood a paradox beyond calculation: the true strength of Heaven needs no compulsion and is not afraid to appear gentle."},
+      {n:"CHAPTER II",t:"The Mercy of Not Knowing and the Burden of Sight",p:"An ordinary human heart is shielded from despair by not knowing the future. We open ourselves to friends and rejoice in bright beginnings precisely because we cannot foresee future coldness or betrayal. When the veil falls and we see the true nature of those we loved, the soul suffers the collapse of its former world.\n\nYet the One born in Bethlehem had no such shield. From the very first moment, He saw human nature through and through—without a single illusion, with all its fears and future denials. To carry complete knowledge of humanity and still not turn away is the central mystery of His path."},
+      {n:"CHAPTER III",t:"Love Without Self-Deception",p:"People often mistake kindness for naivety, assuming one can love only those believed to be flawless. Yet true love begins where illusions end. To see another person as they truly are—imperfect, wavering, capable of walking past in a decisive hour—and answer neither with bitterness nor contempt is the highest spiritual freedom.\n\nChrist was never charmed by loud vows nor demanded what was not yet within a soul. He looked into the depths with quiet, all-understanding clarity—like a physician who sees the illness yet never hates the patient."},
+      {n:"CHAPTER IV",t:"Reverence for Free Choice",p:"The love born at Christmas does not save by force. To compel a soul to be faithful or rewrite another’s will would turn a living human being into a puppet, returning to the very laws of control by which the dense world operates.\n\nTherefore, Light leaves every heart free to choose: to step toward it or remain in the shadow of self-interest. It sits at one table with all, leaves the door open, yet never breaks the lock from within."},
+      {n:"CHAPTER V",t:"A Quiet Flame in a World Without Illusions",p:"Christmas is not a fairy tale claiming the outer world instantly became ideal. It is a reminder that within the human soul dwells a spark of that same Light, untouched by the imperfection of those around us.\n\nWhen a person awakens, sees reality without adornment, yet refuses to let another’s darkness extinguish their own inner flame and never answers evil with evil—a quiet Christmas miracle takes place within them."}
+    ]}
+};
 function E(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;if(s)e.style.cssText=s;return e;}
 function harp(){try{var x=new(window.AudioContext||window.webkitAudioContext)();[261.6,329.6,392,493.9,523.3,659.3,784,1046.5].forEach(function(f,i){var o=x.createOscillator(),g=x.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.12,x.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+i*.12+1.2);o.connect(g);g.connect(x.destination);o.start(x.currentTime+i*.12);o.stop(x.currentTime+i*.12+1.3);});}catch(e){}}
-function spkRu(txt){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang="ru-RU";u.rate=.9;speechSynthesis.speak(u);}
-function TR(txt,cls){var b=E("div",cls,TL==="ru"?txt:"⏳ Перевод на "+TL.toUpperCase()+"...");if(TL==="he")b.dir="rtl";if(TL==="ru")return b;var k=TL+":"+txt.slice(0,80);if(TC[k]){b.textContent=TC[k];return b;}fetch(C.api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Переведи художественно и возвышенно на "+LN[TL]+" язык (выведи только перевод):\n"+txt})}).then(function(r){return r.json();}).then(function(d){var res=(d.reply||txt).replace(/\*\*/g,"").trim();TC[k]=res;b.textContent=res;}).catch(function(){b.textContent=txt;});return b;}
-function toggleRec(){if(REC){REC.stop();REC=null;R();return;}navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){CHUNKS=[];REC=new MediaRecorder(st);REC.ondataavailable=function(e){CHUNKS.push(e.data);};REC.onstop=function(){var bl=new Blob(CHUNKS,{type:"audio/webm"});MY_URL=URL.createObjectURL(bl);var a=document.createElement("a");a.href=MY_URL;a.download="christmas.mp3";a.click();R();};REC.start();R();}).catch(function(){alert("Разрешите доступ к микрофону");});}
-function renderCoverCanvas(){
-  var cv=document.createElement("canvas");cv.width=1600;cv.height=2560;var c=cv.getContext("2d");
-  var bg=c.createLinearGradient(0,0,0,2100);bg.addColorStop(0,"#091124");bg.addColorStop(0.55,"#111e38");bg.addColorStop(1,"#18294a");
-  c.fillStyle=bg;c.fillRect(0,0,1600,2560);
-  for(var i=0;i<110;i++){var sx=(i*373)%1480+60,sy=(i*619)%1750+60,sr=(i%3===0)?2.4:1.3;c.fillStyle="rgba(255,248,225,"+(0.35+(i%5)*0.12)+")";c.beginPath();c.arc(sx,sy,sr,0,Math.PI*2);c.fill();}
-  var beam=c.createLinearGradient(800,880,800,2080);beam.addColorStop(0,"rgba(255,236,170,0.42)");beam.addColorStop(0.65,"rgba(255,232,160,0.14)");beam.addColorStop(1,"rgba(255,232,160,0)");
-  c.fillStyle=beam;c.beginPath();c.moveTo(785,880);c.lineTo(815,880);c.lineTo(1060,2080);c.lineTo(540,2080);c.closePath();c.fill();
-  var glow=c.createRadialGradient(800,880,10,800,880,260);glow.addColorStop(0,"rgba(255,244,195,0.95)");glow.addColorStop(0.3,"rgba(247,215,139,0.42)");glow.addColorStop(1,"rgba(247,215,139,0)");
-  c.fillStyle=glow;c.beginPath();c.arc(800,880,260,0,Math.PI*2);c.fill();
-  c.fillStyle="#fffbe6";
-  c.beginPath();c.ellipse(800,880,13,220,0,0,Math.PI*2);c.fill();
-  c.beginPath();c.ellipse(800,880,165,11,0,0,Math.PI*2);c.fill();
-  c.fillStyle="#dce6f5";c.beginPath();c.moveTo(0,2010);c.quadraticCurveTo(450,1940,950,2020);c.quadraticCurveTo(1300,2070,1600,2010);c.lineTo(1600,2560);c.lineTo(0,2560);c.closePath();c.fill();
-  c.fillStyle="#f1f5fb";c.beginPath();c.moveTo(0,2050);c.quadraticCurveTo(520,2130,1050,2030);c.quadraticCurveTo(1380,1975,1600,2035);c.lineTo(1600,2560);c.lineTo(0,2560);c.closePath();c.fill();
-  c.strokeStyle="#c59b48";c.lineWidth=4.5;c.strokeRect(56,56,1488,2448);
-  c.textAlign="center";c.fillStyle="#f7d78b";c.font="30px Georgia";c.fillText("M A R T A   V A K H T I N A",800,210);
-  c.fillStyle="#ffffff";c.font="bold 78px Georgia";c.fillText("РОЖДЕСТВО СВЕТА",800,1520);
-  c.fillStyle="#f4ede0";c.font="italic 34px Georgia";c.fillText("Философское эссе о взгляде, видящем насквозь",800,1605);
-  c.fillStyle="#9c7225";c.font="bold 28px Georgia";c.fillText("2 0 2 6",800,2380);
-  return cv.toDataURL("image/jpeg",0.95);
-}
-function dlCoverJPG(){
-  var a=document.createElement("a");a.download="Cover_NativityOfLight_Kobo_1600x2560.jpg";a.href=renderCoverCanvas();a.click();
-}
-function openLuxuryBook(){
-  var covData=renderCoverCanvas();
-  var vig='<svg viewBox="0 0 80 44" width="62" height="34" style="display:block;margin:0 auto"><path d="M40 38 C28 28,28 14,40 8 C52 14,52 28,40 38 Z" fill="none" stroke="#b58932" stroke-width="1.3"/><path d="M40 38 C20 32,16 18,26 12 C34 18,36 28,40 38 Z" fill="none" stroke="#b58932" stroke-width="1.2"/><path d="M40 38 C60 32,64 18,54 12 C46 18,44 28,40 38 Z" fill="none" stroke="#b58932" stroke-width="1.2"/><circle cx="40" cy="3" r="2" fill="#b58932"/><path d="M12 41 Q40 37 68 41" fill="none" stroke="#c59b48" stroke-width="1"/></svg>';
-  var sprig='<svg viewBox="0 0 50 50" style="position:absolute;right:34px;bottom:32px;width:44px;height:44px;opacity:.5"><path d="M8 44 Q24 26 42 8" fill="none" stroke="#b58932" stroke-width="1.3"/><ellipse cx="22" cy="24" rx="4" ry="8" transform="rotate(-35 22 24)" fill="none" stroke="#b58932" stroke-width="1.1"/><ellipse cx="30" cy="28" rx="4" ry="8" transform="rotate(45 30 28)" fill="none" stroke="#b58932" stroke-width="1.1"/><ellipse cx="33" cy="14" rx="3.5" ry="7" transform="rotate(-30 33 14)" fill="none" stroke="#b58932" stroke-width="1.1"/></svg>';
-  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Рождество Света • Marta Vakhtina</title><style>*{box-sizing:border-box}body{margin:0;background:#1a2234;font-family:Georgia,serif}.bar{text-align:center;padding:12px;background:#090f1d;border-bottom:1px solid #c59b48}.btn{background:#e3bd6b;color:#090f1d;border:none;padding:9px 20px;border-radius:12px;font-weight:bold;cursor:pointer;font-family:Georgia,serif}.pg{width:210mm;min-height:297mm;margin:16px auto;position:relative;padding:20mm 22mm;box-shadow:0 14px 40px rgba(0,0,0,.6);page-break-after:always;display:flex;flex-direction:column}.cov{padding:0;overflow:hidden}.cov img{width:100%;height:297mm;object-fit:cover;display:block}.parch{background:#f7f1e3;color:#1e293b}.f1{position:absolute;inset:10mm;border:1.5px solid #c59b48;pointer-events:none}.f2{position:absolute;inset:12.5mm;border:.8px solid #c59b48;pointer-events:none}p{font-size:13pt;line-height:1.75;text-indent:1.1cm;text-align:justify;margin:0 0 12pt}@media print{body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none}}</style></head><body><div class="bar"><button class="btn" onclick="window.print()">📥 Сохранить книгу в PDF (Печать)</button></div>';
-  html+='<div class="pg cov"><img src="'+covData+'" alt="Обложка"></div>';
-  C.chapters.forEach(function(ch,i){
-    var isLast=(i===C.chapters.length-1);
-    html+='<div class="pg parch"><div class="f1"></div><div class="f2"></div>'+sprig+'<div style="margin-top:6mm">'+vig+'</div><div style="text-align:center;color:#9c7225;font-size:9.5pt;letter-spacing:2.5px;text-transform:uppercase;margin-top:4mm">'+ch.n+'</div><h2 style="text-align:center;font-size:19pt;color:#0f172a;margin:3mm 0 4mm">'+ch.t+'</h2><div style="text-align:center;color:#c59b48;font-size:11pt;margin-bottom:10mm">✦ &nbsp; ❦ &nbsp; ✦</div>'+ch.ru.split(/\n\n+/).map(function(p){return '<p>'+p+'</p>';}).join('')+(isLast?'<div style="text-align:center;font-style:italic;color:#64748b;font-size:10.5pt;margin-top:14mm;border-top:1px solid #d6c5a3;padding-top:6mm">Marta Vakhtina • Рождество Света: философское эссе</div>':'')+'<div style="margin-top:auto;text-align:center;color:#9c7225;font-size:10pt">'+(i+2)+'</div></div>';
-  });
-  html+='</body></html>';
-var w=window.open("","_blank");if(w){w.document.open();w.document.write(html);w.document.close();}else{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));a.download="Nativity_Of_Light_Book.html";a.click();}
-}
-function R(){
-var a=document.getElementById("a");a.textContent="";
-var bar=E("div","bar");bar.appendChild(E("span","","MARTA VAKHTINA • 2026","font-size:12px;color:#c59b48;letter-spacing:1.4px"));
-var sw=E("div");["fr","en","it","he","ru"].forEach(function(cd){var b=E("button","p"+(TL===cd?" on":""),cd.toUpperCase());b.onclick=function(){TL=cd;R();};sw.appendChild(b);});bar.appendChild(sw);a.appendChild(bar);
-if(SPL){
-var sp=E("div","splash");
-sp.appendChild(E("div","","✦  ✧  ✦","color:#c59b48;font-size:18px"));
-sp.appendChild(E("h1","",C.title,"color:#f7d78b;font-weight:normal;margin:10px 0"));
-sp.appendChild(E("p","",C.sub,"color:#c9b286;font-size:14px;font-style:italic;line-height:1.6"));
-var bt=E("button","b","✦ Открыть книгу ✦","margin-top:14px;font-size:15px;padding:11px 24px");
-bt.onclick=function(){harp();SPL=false;R();};sp.appendChild(bt);a.appendChild(sp);return;
-}
-a.appendChild(E("h2","",C.title,"text-align:center;color:#f7d78b;font-weight:normal;margin:4px 0"));
-a.appendChild(E("div","",C.sub,"text-align:center;font-size:12px;color:#c9b286;margin-bottom:10px"));
-var tabs=E("div","tabs");["1. Эссе (5 глав)","2. Дневник тишины","3. Коллекционное издание"].forEach(function(n,k){var tb=E("div","tab"+(TB===k?" act":""),n);tb.onclick=function(){TB=k;R();};tabs.appendChild(tb);});a.appendChild(tabs);
-var box=E("div","c");
-if(TB===0){
-var ch=C.chapters[CH];
-box.appendChild(E("div","",ch.n,"text-align:center;color:#c59b48;font-size:12px;letter-spacing:1.5px;text-transform:uppercase"));
-box.appendChild(E("h3","",ch.t,"color:#f7d78b;text-align:center;font-weight:normal;margin:6px 0 12px"));
-var vBox=E("div","","","text-align:center;padding:10px;border:1px solid rgba(197,155,72,.35);border-radius:14px;background:rgba(9,14,23,.65);margin-bottom:10px");
-var au=document.createElement("audio");au.controls=true;au.src=MY_URL||"christmas.mp3";au.style.cssText="width:100%;max-width:420px;height:36px";vBox.appendChild(au);
-var vBtns=E("div","","","margin-top:6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap");
-var rb=E("button","p",REC?"⏹ Остановить и скачать":"🎙 Записать мой голос");rb.onclick=toggleRec;
-var sp=E("button","p","🔊 Озвучить главу");sp.onclick=function(){spkRu(ch.ru);};
-vBtns.appendChild(rb);vBtns.appendChild(sp);vBox.appendChild(vBtns);box.appendChild(vBox);
-var gr=E("div","g");gr.appendChild(E("div","o",ch.ru));gr.appendChild(TR(ch.ru,"t"));box.appendChild(gr);
-var pg=E("div","","","display:flex;justify-content:space-between;align-items:center;margin-top:16px");
-var b1=E("button","p","← Глава");if(CH===0)b1.style.opacity=".3";else b1.onclick=function(){CH--;R();};
-var b2=E("button","p","Глава →");if(CH===C.chapters.length-1)b2.style.opacity=".3";else b2.onclick=function(){CH++;R();};
-pg.appendChild(b1);pg.appendChild(E("span","","Глава "+(CH+1)+" из "+C.chapters.length,"font-size:12.5px;color:#c9b286"));pg.appendChild(b2);box.appendChild(pg);
-}else if(TB===1){
-box.appendChild(E("div","","Личное пространство размышлений читателя (сохраняется только на вашем устройстве)","text-align:center;color:#c9b286;font-size:13.5px;margin-bottom:10px"));
-var ta=document.createElement("textarea");ta.value=NOTE;ta.placeholder="Запишите вашу мысль о Свете, свободе выбора и взгляде без иллюзий...";
-ta.oninput=function(){NOTE=ta.value;localStorage.setItem("nat_note",NOTE);};box.appendChild(ta);
-}else{
-box.appendChild(E("h3","","Коллекционное издание для Kobo и PDF","color:#f7d78b;text-align:center;font-weight:normal;margin-top:0"));
-box.appendChild(E("p","","Скачайте звёздную обложку (1600 × 2560 JPG) для Kobo или откройте полную книгу на кремовом пергаменте с золотыми рамками и виньетками для сохранения в PDF.","color:#d6cbb8;font-size:14px;line-height:1.6;text-align:center"));
-var dw=E("div","","","text-align:center;margin-top:14px");
-var bCov=E("button","b","🖼 Скачать обложку JPG (1600 × 2560)");bCov.onclick=dlCoverJPG;
-var bBk=E("button","b","📖 Открыть книгу в рамке для PDF");bBk.onclick=openLuxuryBook;
-dw.appendChild(bCov);dw.appendChild(bBk);box.appendChild(dw);
-}
-a.appendChild(box);
-}
-R();
-</script>
-</body>
-</html>
-
-
-Теперь и на скачиваемой обложке Kobo (`1600 × 2560` JPG), и на первой странице вашей коллекционной книги будет стоять именно эта тёплая звёздная ночь с сияющим лучом света на снежных холмах и тонкой золотой рамкой!
-
-<FollowUp>
-Обновите **`christmas-light/index.html`** этим кодом и проверьте обе кнопки на 3-й вкладке — напишите, **как получилась обложка и книга**, перед тем как отдохнуть!
-</FollowUp>
-Попробовать без персонализации
