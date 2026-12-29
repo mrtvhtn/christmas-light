@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Рождество Света • Издание для Kobo и PDF</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f1d;color:#f4ede0;font-family:Georgia,serif;padding:18px;text-align:center}
+.bar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.p{background:rgba(212,175,95,.14);border:1px solid #c59b48;color:#f7d78b;padding:7px 14px;border-radius:10px;cursor:pointer;font-family:Georgia,serif;font-size:13px}
+.p.on{background:#c59b48;color:#090e17;font-weight:bold}
+.btn{background:linear-gradient(135deg,#e3bd6b,#b58932);color:#090e17;border:none;padding:11px 20px;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer;margin:4px}
+.pages{max-width:680px;margin:20px auto;display:flex;flex-direction:column;gap:24px}
+.pg{aspect-ratio:1/1.414;width:100%;position:relative;padding:24px;box-shadow:0 18px 45px rgba(0,0,0,.65);text-align:left;overflow:hidden}
+.pg.cov{background:radial-gradient(circle at 50% 30%,#17233b,#090f1d);color:#fff;text-align:center}
+.pg.parch{background:#f7f1e3;color:#1e293b}
+.fr1{position:absolute;inset:18px;border:1.5px solid #c59b48;pointer-events:none}
+.fr2{position:absolute;inset:24px;border:0.8px solid #c59b48;pointer-events:none}
+.in{position:relative;z-index:2;height:100%;padding:34px 38px;display:flex;flex-direction:column}
+.ch-num{text-align:center;color:#9c7225;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px}
+.ch-ttl{text-align:center;color:#0f172a;font-size:21px;font-weight:bold;margin:6px 0 8px}
+.orn{text-align:center;color:#c59b48;font-size:13px;margin-bottom:18px}
+.txt{font-size:15px;line-height:1.72;text-indent:28px;text-align:justify;margin:0 0 14px;color:#1e293b}
+.pnum{margin-top:auto;text-align:center;color:#9c7225;font-size:12px}
+.sprig{position:absolute;right:34px;bottom:32px;width:44px;height:44px;opacity:.55}
+@media print{
+  body{background:#fff;padding:0}.bar,.no-pr{display:none!important}
+  .pages{margin:0;max-width:none;gap:0}.pg{box-shadow:none;page-break-after:always;width:100vw;height:100vh}
+}
+</style>
+</head>
+<body>
+<div class="bar no-pr" id="sw"></div>
+<div class="no-pr" style="margin-bottom:16px">
+  <button class="btn" onclick="dlCover()">🖼 Скачать обложку JPG (1600 × 2560)</button>
+  <button class="btn" onclick="window.print()">📖 Сохранить всю книгу в PDF (Печать)</button>
+</div>
+<canvas id="cv" width="1600" height="2560" style="display:none"></canvas>
+<div class="pages" id="book"></div>
+<script>
+var L='ru';
+var DATA={
+  ru:{
+    lbl:'Русский',t:'РОЖДЕСТВО СВЕТА',s1:'Философское эссе о взгляде, видящем насквозь.',s2:'О тишине, свободе выбора и любви без иллюзий',
+    foot:'Marta Vakhtina • Рождество Света: философское эссе',
+    ch:[
+      {n:'ГЛАВА I',t:'Мир, построенный на расчёте',p:[
+        'Земной мир испокон веков держится на законе выживания, силы и взаимной выгоды. В этом мире человек привык торговаться за безопасность, прятать истинные мотивы за благопристойными масками и любить лишь до тех пор, пока это удобно или приносит ответное тепло. Казалось, что иного закона не существует, и сама ночь над землёй была плотной и безмолвной.',
+        'Но в самую тихую ночь года в этот замкнутый мир вошёл Свет иной природы — не как грозный завоеватель, ломающий стены, а как беззащитный Младенец в деревянных яслях. В этом рождении открылся парадокс, недоступный земному расчёту: подлинная сила Неба не нуждается в принуждении и не боится показаться слабой.'
+      ]},
+      {n:'ГЛАВА II',t:'Милосердие незнания и ноша всеведения',p:[
+        'Обычного человека бережёт от отчаяния незнание будущего. Мы открываем сердце друзьям, доверяем близким и радуемся светлому началу именно потому, что не видим наперёд ни будущей холодности, ни предательства. Когда же пелена спадает и мы вдруг видим подлинную суть тех, кого любили, душа переживает тяжёлое крушение прежнего мира.',
+        'Но Тот, Кто родился в Вифлееме, не имел этой защиты. С самой первой минуты Он видел человеческую природу насквозь — без единой иллюзии, со всеми её страхами, мелким расчётом и будущим отречением. Нести в себе полное знание о людях и при этом не отвернуться от них — в этом заключается главная тайна и ноша Его пути.'
+      ]},
+      {n:'ГЛАВА III',t:'Любовь без самообмана',p:[
+        'Часто люди путают доброту с наивностью, полагая, что любить можно только тех, кого считаешь безупречными. Но истинная любовь начинается там, где заканчиваются иллюзии. Видеть человека таким, какой он есть — несовершенным, колеблющимся, способным пройти мимо в решающий час, — и не ответить на это ни злобой, ни презрением, есть высшая форма духовной свободы.',
+        'Христос не очаровывался громкими клятвами и не требовал от людей того, чего в них ещё не было. Он смотрел в глубину души с тихой, всё понимающей ясностью — как врач, который видит болезнь, но не ненавидит больного.'
+      ]},
+      {n:'ГЛАВА IV',t:'Уважение к свободе выбора',p:[
+        'Любовь, пришедшая в Рождество, не спасает человека силой. Заставить душу быть верной или насильно переписать чужую волю означало бы превратить живого человека в марионетку, вернувшись к тем же законам власти и контроля, которыми живёт плотный мир.',
+        'Поэтому Свет оставляет за каждым право выбрать самому: шагнуть навстречу или остаться в тени собственного расчёта. Он садится за один стол со всеми, оставляет дверь открытой, но никогда не ломает замок изнутри.'
+      ]},
+      {n:'ГЛАВА V',t:'Тихий огонь в мире без иллюзий',p:[
+        'Рождество — это не сказка о том, что мир вокруг мгновенно стал идеальным. Это напоминание о том, что внутри человеческой души живёт искра того же Света, который не зависит от несовершенства окружающих.',
+        'Когда человек однажды прозревает, видит реальную суть вещей без прикрас, но не позволяет чужой темноте погасить свой собственный огонь и не отвечает злом на зло — в нём самом совершается тихое рождественское чудо.'
+      ]}
+    ]
+  },
+  en:{
+    lbl:'English',t:'NATIVITY OF LIGHT',s1:'A philosophical essay on the gaze that sees through.',s2:'On stillness, free choice, and love without illusion',
+    foot:'Marta Vakhtina • Nativity of Light: A Philosophical Essay',
+    ch:[
+      {n:'CHAPTER I',t:'A World Built on Calculation',p:[
+        'From time immemorial, the earthly world has rested upon the law of survival, force, and mutual advantage. Within it, people learned to bargain for safety, hide true motives behind polished masks, and love only while it remains convenient. It seemed no other law existed, and the night over the earth felt dense and silent.',
+        'Yet on the quietest night of the year, a Light of another nature entered this closed world—not as a conqueror breaking down walls, but as a defenseless Child in a wooden manger. In that birth stood a paradox beyond calculation: the true strength of Heaven needs no compulsion and is not afraid to appear gentle.'
+      ]},
+      {n:'CHAPTER II',t:'The Mercy of Not Knowing',p:[
+        'An ordinary human heart is shielded from despair by not knowing the future. We open ourselves to friends and rejoice in bright beginnings precisely because we cannot foresee future coldness or betrayal. When the veil falls and we see the true nature of those we loved, the soul suffers the collapse of its former world.',
+        'Yet the One born in Bethlehem had no such shield. From the very first moment, He saw human nature through and through—without a single illusion, with all its fears and future denials. To carry complete knowledge of humanity and still not turn away is the central mystery of His path.'
+      ]},
+      {n:'CHAPTER III',t:'Love Without Self-Deception',p:[
+        'People often mistake kindness for naivety, assuming one can love only those believed to be flawless. Yet true love begins where illusions end. To see another person as they truly are—imperfect, wavering, capable of walking past in a decisive hour—and answer neither with bitterness nor contempt is the highest spiritual freedom.',
+        'Christ was never charmed by loud vows nor demanded what was not yet within a soul. He looked into the depths with quiet, all-understanding clarity—like a physician who sees the illness yet never hates the patient.'
+      ]},
+      {n:'CHAPTER IV',t:'Reverence for Free Choice',p:[
+        'The love born at Christmas does not save by force. To compel a soul to be faithful or rewrite another’s will would turn a living human being into a puppet, returning to the very laws of control by which the dense world operates.',
+        'Therefore, Light leaves every heart free to choose: to step toward it or remain in the shadow of self-interest. It sits at one table with all, leaves the door open, yet never breaks the lock from within.'
+      ]},
+      {n:'CHAPTER V',t:'A Quiet Flame in a World Without Illusions',p:[
+        'Christmas is not a fairy tale claiming the outer world instantly became ideal. It is a reminder that within the human soul dwells a spark of that same Light, untouched by the imperfection of those around us.',
+        'When a person awakens, sees reality without adornment, yet refuses to let another’s darkness extinguish their own inner flame—a quiet Christmas miracle takes place within them.'
+      ]}
+    ]
+  },
+  fr:{
+    lbl:'Français',t:'NOËL DE LA LUMIÈRE',s1:'Essai philosophique sur le regard qui voit à travers.',s2:'Sur le silence, le libre choix et l’amour sans illusion',
+    foot:'Marta Vakhtina • Noël de la Lumière : essai philosophique',
+    ch:[
+      {n:'CHAPITRE I',t:'Un monde bâti sur le calcul',p:[
+        'Depuis toujours, le monde terrestre repose sur la loi de la survie, de la force et du profit mutuel. L’homme y a appris à marchander sa sécurité et à n’aimer qu’aussi longtemps que cela lui convient. Il semblait qu’aucune autre loi n’existât.',
+'Pourtant, durant la nuit la plus silencieuse de l’année, une Lumière d’une autre nature est entrée dans ce monde clos — non en conquérant brisant les murailles, mais comme un Enfant sans défense dans une crèche de bois.'
+]},
+{n:'CHAPITRE II',t:'La miséricorde de l’ignorance',p:[
+'Le cœur humain est protégé du désespoir par l’ignorance de l’avenir. Nous faisons confiance précisément parce que nous ne voyons pas d’avance la froideur ou la trahison à venir.',
+'Mais Celui qui est né à Bethléem ne possédait pas ce bouclier. Dès le premier instant, Il voyait la nature humaine à travers tout voile, sans la moindre illusion, et choisissait pourtant de ne pas s’en détourner.'
+]},
+{n:'CHAPITRE III',t:'L’amour sans aveuglement',p:[
+'Le véritable amour commence là où s’achèvent les illusions. Voir l’être humain tel qu’il est — imparfait et hésitant — sans répondre ni par la rancune ni par le mépris est la plus haute forme de liberté intérieure.',
+'Le Christ regardait au fond des âmes avec une clarté paisible et lucide, semblable au médecin qui voit la maladie sans jamais haïr celui qui souffre.'
+]},
+{n:'CHAPITRE IV',t:'Le respect de la liberté',p:[
+'L’amour venu à Noël ne sauve jamais par la contrainte. Forcer une âme à la fidélité reviendrait à la priver de sa dignité vivante.',
+'La Lumière laisse à chacun la liberté de choisir : avancer vers elle ou demeurer dans l’ombre du calcul. Elle laisse la porte ouverte sans jamais forcer la serrure.'
+]},
+{n:'CHAPITRE V',t:'La flamme silencieuse',p:[
+'Noël rappelle qu’au creux de l’âme humaine vit une étincelle de cette même Lumière, indépendante des faiblesses d’autrui.',
+'Lorsque l’homme voit le monde sans illusion tout en gardant intacte sa propre chaleur intérieure, le miracle de Noël s’accomplit en lui.'
+]}
+]
+}
+};
+var STAR_SVG='';
+var VIGNETTE='';
+var SPRIG='';
+function drawCoverCanvas(){
+var D=DATA[L],cv=document.getElementById('cv'),c=cv.getContext('2d');
+var gr=c.createRadialGradient(800,720,120,800,1280,1550);gr.addColorStop(0,'#17233b');gr.addColorStop(1,'#090f1d');
+c.fillStyle=gr;c.fillRect(0,0,1600,2560);
+c.strokeStyle='#c59b48';c.lineWidth=4;c.strokeRect(72,72,1456,2416);c.lineWidth=1.5;c.strokeRect(92,92,1416,2376);
+c.textAlign='center';c.fillStyle='#c9b286';c.font='30px Georgia';c.fillText('M A R T A   V A K H T I N A',800,255);
+c.save();c.translate(800,720);c.strokeStyle='#e3bd6b';c.lineWidth=3.5;
+c.beginPath();c.moveTo(0,-190);c.lineTo(0,290);c.moveTo(-175,0);c.lineTo(175,0);c.stroke();
+c.lineWidth=2.5;c.beginPath();c.moveTo(-95,-95);c.lineTo(95,95);c.moveTo(95,-95);c.lineTo(-95,95);c.stroke();
+c.fillStyle='#f7d78b';c.beginPath();c.arc(0,0,18,0,Math.PI*2);c.fill();
+c.strokeStyle='#c59b48';c.lineWidth=3;
+c.beginPath();c.moveTo(-85,335);c.lineTo(85,335);c.lineTo(65,385);c.lineTo(-65,385);c.closePath();c.stroke();
+c.beginPath();c.moveTo(-95,415);c.lineTo(95,355);c.moveTo(95,415);c.lineTo(-95,355);c.stroke();
+c.restore();
+c.fillStyle='#ffffff';c.font='bold 78px Georgia';c.fillText(D.t,800,1510);
+c.fillStyle='#d6cbb8';c.font='italic 35px Georgia';c.fillText(D.s1,800,1595);c.fillText(D.s2,800,1648);
+c.fillStyle='#c9b286';c.font='28px Georgia';c.fillText('2 0 2 6',800,2290);
+}
+function dlCover(){drawCoverCanvas();var a=document.createElement('a');a.download='Cover_NativityOfLight_'+L.toUpperCase()+'_Kobo.jpg';a.href=document.getElementById('cv').toDataURL('image/jpeg',0.95);a.click();}
+function render(){
+var sw=document.getElementById('sw');sw.innerHTML='';
+['ru','en','fr'].forEach(function(k){var b=document.createElement('button');b.className='p'+(L===k?' on':'');b.textContent=DATA[k].lbl;b.onclick=function(){L=k;render();};sw.appendChild(b);});
+var D=DATA[L],bk=document.getElementById('book');
+var h=''+
+'M A R T A   V A K H T I N A'+
+''+STAR_SVG+''+D.t+''+
+''+D.s1+'
+'+D.s2+''+
+'2 0 2 6';
+D.ch.forEach(function(c,idx){
+var isLast=(idx===D.ch.length-1);
+h+=''+SPRIG+''+
+VIGNETTE+''+c.n+''+c.t+'✦   ❦   ✦'+
+c.p.map(function(par){return ''+par+'';}).join('')+
+(isLast?''+D.foot+'':'')+
+''+(idx+2)+'';
+});
+bk.innerHTML=h;
+}
+render();
